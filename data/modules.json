@@ -1864,7 +1864,7 @@
   {
     "repo": "fr-aude-lio-bus-android",
     "pkg": "org.mtransit.android.fr_aude_lio_bus",
-    "store": "internal",
+    "store": "beta-private",
     "name": "liO Aude (11)",
     "name_fr": "liO Aude (11)",
     "location": "Carcassonne, Castelnaudary, Chalabre, Mirepoix, Montréal, Lézignan, Limoux, Narbonne, Quillan, Revel, Aude, France",

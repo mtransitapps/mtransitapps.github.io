@@ -1876,7 +1876,7 @@
   {
     "repo": "fr-gers-lio-bus-android",
     "pkg": "org.mtransit.android.fr_gers_lio_bus",
-    "store": "internal",
+    "store": "beta-private",
     "name": "liO Gers (32)",
     "name_fr": "liO Gers (32)",
     "location": "Auch, L'Isle-Jourdain, Condom, Fleurance, Eauze, Lectoure, Vic-Fezensac, Mirande, Gimont, Gers, France",

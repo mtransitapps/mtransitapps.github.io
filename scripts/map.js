@@ -18,10 +18,11 @@
 		if (currentMap) {
 			return;
 		}
+		var initialLocation = locationFromUrl();
 		var mapOptions = {
 			backgroundColor: '#230913', // map landscape color
 			zoom: 10,
-			center: new google.maps.LatLng(DEFAULT_LAT, DEFAULT_LNG),
+			center: initialLocation || new google.maps.LatLng(DEFAULT_LAT, DEFAULT_LNG),
 			mapTypeId: 'roadmap',
 			disableDefaultUI: true,
 			// colorScheme: ColorScheme.DARK,
@@ -37,7 +38,31 @@
 		currentMap = map;
 		setupMyLocationButton();
 		loadMarkers(map);
-		centerMapOnDeviceLocation(map);
+		if (!initialLocation) {
+			centerMapOnDeviceLocation(map);
+		}
+	}
+
+	function locationFromUrl() {
+		var value = new URLSearchParams(window.location.search).get('location');
+		if (value === null) {
+			return null;
+		}
+		var parts = value.split(',');
+		var coordinatePattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+		if (parts.length === 2) {
+			var latText = parts[0].trim();
+			var lngText = parts[1].trim();
+			var lat = Number(latText);
+			var lng = Number(lngText);
+			if (coordinatePattern.test(latText) && coordinatePattern.test(lngText)
+				&& Number.isFinite(lat) && Number.isFinite(lng)
+				&& lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+				return new google.maps.LatLng(lat, lng);
+			}
+		}
+		console.warn('Invalid location URL parameter:', value);
+		return null;
 	}
 
 	function setupMyLocationButton() {

@@ -1,5 +1,6 @@
 	var DEFAULT_LAT = 45.5230433; // Montreal office
 	var DEFAULT_LNG = -73.5814131; // Montreal office
+	var DEFAULT_ZOOM = 10;
 	// Match the script's local preview path or commit-pinned CDN URL.
 	var currentScript = document.currentScript;
 	var MODULES_URL = new URL('../data/modules.json', currentScript ? currentScript.src : window.location.href).href;
@@ -19,9 +20,10 @@
 			return;
 		}
 		var initialLocation = locationFromUrl();
+		var initialZoom = zoomFromUrl();
 		var mapOptions = {
 			backgroundColor: '#230913', // map landscape color
-			zoom: 10,
+			zoom: initialZoom === null ? DEFAULT_ZOOM : initialZoom,
 			center: initialLocation || new google.maps.LatLng(DEFAULT_LAT, DEFAULT_LNG),
 			mapTypeId: 'roadmap',
 			disableDefaultUI: true,
@@ -62,6 +64,21 @@
 			}
 		}
 		console.warn('Invalid location URL parameter:', value);
+		return null;
+	}
+
+	function zoomFromUrl() {
+		var value = new URLSearchParams(window.location.search).get('zoom');
+		if (value === null) {
+			return null;
+		}
+		var zoomText = value.trim();
+		var zoom = Number(zoomText);
+		if (/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(zoomText)
+			&& Number.isFinite(zoom) && zoom >= 0 && zoom <= 21) {
+			return zoom;
+		}
+		console.warn('Invalid zoom URL parameter:', value);
 		return null;
 	}
 

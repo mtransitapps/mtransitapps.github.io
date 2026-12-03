@@ -18,11 +18,11 @@
 		if (currentMap) {
 			return;
 		}
-		var location = locationFromUrl();
+		var initialLocation = locationFromUrl();
 		var mapOptions = {
 			backgroundColor: '#230913', // map landscape color
 			zoom: 10,
-			center: location || new google.maps.LatLng(DEFAULT_LAT, DEFAULT_LNG),
+			center: initialLocation || new google.maps.LatLng(DEFAULT_LAT, DEFAULT_LNG),
 			mapTypeId: 'roadmap',
 			disableDefaultUI: true,
 			// colorScheme: ColorScheme.DARK,
@@ -38,7 +38,7 @@
 		currentMap = map;
 		setupMyLocationButton();
 		loadMarkers(map);
-		if (!location) {
+		if (!initialLocation) {
 			centerMapOnDeviceLocation(map);
 		}
 	}

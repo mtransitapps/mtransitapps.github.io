@@ -3,6 +3,12 @@ mtransitapps.github.io
 
 MonTransit Website
 
+Use `?location=latitude,longitude` to set the initial map center, for example
+`https://mtransitapps.github.io/?location=45.5230433,-73.5814131`. Latitude
+must be between -90 and 90, and longitude between -180 and 180. Invalid values
+are ignored in favor of the usual location lookup and Montreal fallback. The
+"Use my location" button can still recenter the map.
+
 <!--
 ## Local and branch previews
 

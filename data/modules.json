@@ -1934,6 +1934,18 @@
     "lng": "0.083333"
   },
   {
+    "repo": "fr-lozere-lio-bus-android",
+    "pkg": "org.mtransit.android.fr_lozere_lio_bus",
+    "store": "internal",
+    "name": "liO Lozère (48)",
+    "name_fr": "liO Lozère (48)",
+    "location": "Mende, Florac, Marvejols, Langogne, Lozère, France",
+    "type_id": "3",
+    "color": "CB1C27",
+    "lat": "44.644310",
+    "lng": "3.540540"
+  },
+  {
     "repo": "fr-perpignan-sankeo-bus-android",
     "pkg": "org.mtransit.android.fr_perpignan_sankeo_bus",
     "store": "beta-private",

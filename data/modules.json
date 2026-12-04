@@ -1924,7 +1924,7 @@
   {
     "repo": "fr-herault-transport-lio-bus-android",
     "pkg": "org.mtransit.android.fr_herault_transport_lio_bus",
-    "store": "internal",
+    "store": "beta-private",
     "name": "liO Hérault (34) - Hérault Transport",
     "name_fr": "liO Hérault (34) - Hérault Transport",
     "location": "Béziers, Montpellier, Lodève, Sète, Agde, Lunel, Castelnau-le-Lez, Frontignan, Lattes, Hérault, France",

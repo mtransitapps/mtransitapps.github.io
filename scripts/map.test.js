@@ -48,11 +48,11 @@ async function loadMapMarkers(zoom, fontLoaded = true) {
 	};
 }
 
-function assertCompactMarkers(markers) {
+function assertCompactMarkers(markers, scale = 6.5) {
 	assert.equal(markers.length, 4);
 	for (const marker of markers) {
 		assert.equal(marker.icon.path, 'circle');
-		assert.equal(marker.icon.scale, 6.5);
+		assert.equal(marker.icon.scale, scale);
 		assert.equal(marker.icon.fillColor, '#123456');
 		assert.equal(marker.icon.fillOpacity, 1);
 		assert.equal(marker.icon.strokeColor, '#FFFFFF');
@@ -61,22 +61,29 @@ function assertCompactMarkers(markers) {
 	}
 }
 
-test('initial zoom levels of 5 or less use half-size circles without type icons', async () => {
-	for (const zoom of [0, 4, 5]) {
+test('initial zoom levels above 3 through 5 use half-size circles without type icons', async () => {
+	for (const zoom of [3.1, 4, 5]) {
 		const { markers } = await loadMapMarkers(zoom);
 		assertCompactMarkers(markers);
 	}
 });
 
-test('zooming across 5 hides and restores type icons and full marker size', async () => {
+test('initial zoom levels of 3 or less use quarter-size circles without type icons', async () => {
+	for (const zoom of [0, 2, 3]) {
+		const { markers } = await loadMapMarkers(zoom);
+		assertCompactMarkers(markers, 3.25);
+	}
+});
+
+test('zooming across 3 and 5 restores the appropriate marker size and type icons', async () => {
 	const { markers, setZoom } = await loadMapMarkers(6);
 	const labels = markers.map(marker => marker.label);
 	assert.deepEqual(labels.map(label => label && label.text),
 		['directions_bus', 'directions_bike', 'directions_railway', null]);
-	for (const zoom of [5, 5.1, 4, 6]) {
+	for (const zoom of [5, 3, 0, 3.1, 5.1, 2, 4, 6]) {
 		setZoom(zoom);
 		if (zoom <= 5) {
-			assertCompactMarkers(markers);
+			assertCompactMarkers(markers, zoom <= 3 ? 3.25 : 6.5);
 		} else {
 			markers.forEach((marker, index) => {
 				assert.equal(marker.icon.scale, 13);
@@ -89,6 +96,8 @@ test('zooming across 5 hides and restores type icons and full marker size', asyn
 test('markers remain plain when the type icon font is unavailable', async () => {
 	const { markers, setZoom } = await loadMapMarkers(5, false);
 	assertCompactMarkers(markers);
+	setZoom(3);
+	assertCompactMarkers(markers, 3.25);
 	setZoom(6);
 	for (const marker of markers) {
 		assert.equal(marker.icon.scale, 13);

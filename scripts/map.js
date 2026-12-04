@@ -276,10 +276,12 @@
 			var markers = [];
 
 			function updateMarkerAppearance() {
-				var compact = map.getZoom() <= 5;
+				var zoom = map.getZoom();
+				var compact = zoom <= 5;
+				var scaleFactor = zoom <= 3 ? 0.25 : compact ? 0.5 : 1;
 				markers.forEach(function (entry) {
 					entry.marker.setIcon(Object.assign({}, entry.icon, {
-						scale: compact ? entry.icon.scale / 2 : entry.icon.scale
+						scale: entry.icon.scale * scaleFactor
 					}));
 					entry.marker.setLabel(compact ? null : entry.label);
 				});

@@ -1936,7 +1936,7 @@
   {
     "repo": "fr-lot-lio-bus-android",
     "pkg": "org.mtransit.android.fr_lot_lio_bus",
-    "store": "internal",
+    "store": "beta-private",
     "name": "liO Lot (46)",
     "name_fr": "liO Lot (46)",
     "location": "Cahors, Figeac, Gourdon, Souillac, Lot, France",

@@ -273,6 +273,26 @@
 		.then(function (results) {
 			var modules = results[0];
 			var loaded = results[1];
+			var markers = [];
+			var lastScaleFactor = null;
+			var lastCompact = null;
+
+			function updateMarkerAppearance() {
+				var zoom = map.getZoom();
+				var compact = zoom <= 5;
+				var scaleFactor = zoom <= 3 ? 0.25 : compact ? 0.5 : 1;
+				if (scaleFactor === lastScaleFactor && compact === lastCompact) {
+					return;
+				}
+				lastScaleFactor = scaleFactor;
+				lastCompact = compact;
+				markers.forEach(function (entry) {
+					entry.marker.setIcon(Object.assign({}, entry.icon, {
+						scale: entry.icon.scale * scaleFactor
+					}));
+					entry.marker.setLabel(compact ? null : entry.label);
+				});
+			}
 
 			modules.forEach(function (module) {
 				if (!showBetaModules && module.store !== 'production') {
@@ -314,12 +334,19 @@
 				}
 
 				var marker = new google.maps.Marker(markerOptions);
+				markers.push({
+					marker: marker,
+					icon: markerOptions.icon,
+					label: markerOptions.label || null
+				});
 
 				marker.addListener('click', function () {
 					infoWindow.setContent(buildInfoWindowContent(module));
 					infoWindow.open(map, marker);
 				});
 			});
+			updateMarkerAppearance();
+			map.addListener('zoom_changed', updateMarkerAppearance);
 		})
 		.catch(function (error) {
 			console.error('Could not render map markers from modules.json', error);

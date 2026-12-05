@@ -1936,7 +1936,7 @@
   {
     "repo": "fr-lozere-lio-bus-android",
     "pkg": "org.mtransit.android.fr_lozere_lio_bus",
-    "store": "internal",
+    "store": "beta-private",
     "name": "liO Lozère (48)",
     "name_fr": "liO Lozère (48)",
     "location": "Mende, Florac, Marvejols, Langogne, Lozère, France",

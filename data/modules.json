@@ -2008,7 +2008,7 @@
   {
     "repo": "fr-tarn-et-garonne-lio-bus-android",
     "pkg": "org.mtransit.android.fr_tarn_et_garonne_lio_bus",
-    "store": "internal",
+    "store": "beta-private",
     "name": "liO Tarn-et-Garonne (82)",
     "name_fr": "liO Tarn-et-Garonne (82)",
     "location": "Montauban, Castelsarrasin, Moissac, Caussade, Montech, Tarn-et-Garonne, France",

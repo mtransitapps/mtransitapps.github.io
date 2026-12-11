@@ -1970,6 +1970,18 @@
     "lng": "3.540540"
   },
   {
+    "repo": "fr-montpellier-tam-bus-android",
+    "pkg": "org.mtransit.android.fr_montpellier_tam_bus",
+    "store": "beta-private",
+    "name": "TaM Buses (Transports de l'agglomération de Montpellier)",
+    "name_fr": "TaM - Bus (Transports de l'agglomération de Montpellier)",
+    "location": "Montpellier, Castelnau-le-Lez, Clapiers, Jacou, Juvignac, Lattes, Montferrier-sur-Lez, Pérols, St-Jean-de-Védas, Hérault, France",
+    "type_id": "3",
+    "color": "6D4092",
+    "lat": "43.581325",
+    "lng": "3.870481"
+  },
+  {
     "repo": "fr-montpellier-tam-light-rail-android",
     "pkg": "org.mtransit.android.fr_montpellier_tam_light_rail",
     "store": "beta-private",
@@ -2037,7 +2049,7 @@
     "name_fr": "Tisséo - Bus",
     "location": "Toulouse, Colomiers, Blagnac, Muret, Ramonville, Balma, Labège, Plaisance-du-Touch, Tournefeuille, Castanet-Tolosan, L'Union, St-Orens-de-Gameville, Fenouillet, Haute-Garonne, France",
     "type_id": "3",
-    "color": "E5056E",
+    "color": "E5007D",
     "lat": "43.572543",
     "lng": "1.408657"
   },
@@ -2049,7 +2061,7 @@
     "name_fr": "Tisséo - Tram",
     "location": "Toulouse, Blagnac, Beauzelle, Haute-Garonne, France",
     "type_id": "0",
-    "color": "E5056E",
+    "color": "E5007D",
     "lat": "43.609025",
     "lng": "1.401837"
   },
@@ -2061,9 +2073,21 @@
     "name_fr": "Tisséo - Métros",
     "location": "Toulouse, Ramonville-St-Agne, Balma, Haute-Garonne, France",
     "type_id": "1",
-    "color": "E5056E",
+    "color": "E5007D",
     "lat": "43.605678",
     "lng": "1.448593"
+  },
+  {
+    "repo": "fr-toulouse-velo-bike-android",
+    "pkg": "org.mtransit.android.fr_toulouse_velo_bike",
+    "store": "beta-private",
+    "name": "vélôToulouse",
+    "name_fr": "vélôToulouse",
+    "location": "Toulouse, Aucamville, Balma, Blagnac, Colomiers, Labège, L'Union, Ramonville-St-Agne, St-Orens, Tournefeuille, Haute-Garonne, France",
+    "type_id": "100",
+    "color": "E5007D",
+    "lat": "43.592072",
+    "lng": "1.439830"
   },
   {
     "repo": "us-anchorage-people-mover-bus-android",

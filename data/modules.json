@@ -1977,9 +1977,9 @@
     "name_fr": "TGM (Transports du Grand Montauban)",
     "location": "Montauban, Albefeuille-Lagarde, Bressol, Corbarieu, Escatalens, Lacourt-St-Pierre, Lamothe-Capdeville, Léojac, Montbeton, Reyniès, St-Nauphary, Villemade, Tarn-et-Garonne, France",
     "type_id": "3",
-    "color": "",
-    "lat": "",
-    "lng": ""
+    "color": "E60F54",
+    "lat": "44.017753",
+    "lng": "1.357320"
   },
   {
     "repo": "fr-montpellier-tam-bus-android",

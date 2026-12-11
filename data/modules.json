@@ -1970,6 +1970,18 @@
     "lng": "3.540540"
   },
   {
+    "repo": "fr-montauban-tgm-bus-android",
+    "pkg": "org.mtransit.android.fr_montauban_tgm_bus",
+    "store": "internal",
+    "name": "TGM (Transports du Grand Montauban)",
+    "name_fr": "TGM (Transports du Grand Montauban)",
+    "location": "Montauban, Albefeuille-Lagarde, Bressol, Corbarieu, Escatalens, Lacourt-St-Pierre, Lamothe-Capdeville, Léojac, Montbeton, Reyniès, St-Nauphary, Villemade, Tarn-et-Garonne, France",
+    "type_id": "3",
+    "color": "",
+    "lat": "",
+    "lng": ""
+  },
+  {
     "repo": "fr-montpellier-tam-bus-android",
     "pkg": "org.mtransit.android.fr_montpellier_tam_bus",
     "store": "beta-private",

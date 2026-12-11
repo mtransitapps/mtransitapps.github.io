@@ -1972,7 +1972,7 @@
   {
     "repo": "fr-montauban-tgm-bus-android",
     "pkg": "org.mtransit.android.fr_montauban_tgm_bus",
-    "store": "internal",
+    "store": "beta-private",
     "name": "TGM (Transports du Grand Montauban)",
     "name_fr": "TGM (Transports du Grand Montauban)",
     "location": "Montauban, Albefeuille-Lagarde, Bressol, Corbarieu, Escatalens, Lacourt-St-Pierre, Lamothe-Capdeville, Léojac, Montbeton, Reyniès, St-Nauphary, Villemade, Tarn-et-Garonne, France",

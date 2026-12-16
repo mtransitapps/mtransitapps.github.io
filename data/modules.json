@@ -2032,7 +2032,7 @@
   {
     "repo": "fr-tarbes-lourdes-tlp-mobilites-bike-android",
     "pkg": "org.mtransit.android.fr_tarbes_lourdes_tlp_mobilites_bike",
-    "store": "internal",
+    "store": "beta-private",
     "name": "TLP Mobilités bikes (Tarbes-Lourdes-Pyrénées Mobilités)",
     "name_fr": "TLP Mobilités - VLS (Tarbes-Lourdes-Pyrénées Mobilités)",
     "location": "Tarbes, Lourdes, Hautes-Pyrénées, France",

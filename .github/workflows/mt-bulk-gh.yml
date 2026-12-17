@@ -35,6 +35,8 @@ on:
           - all
           - production
           - beta-private
+          - alpha
+          - internal
       dry_run:
         description: 'Dry run (print commands without executing)'
         required: true
@@ -48,7 +50,7 @@ jobs:
     steps:
       - name: Checkout mtransitapps.github.io
         if: inputs.repo_source == 'modules.json'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Run gh command across matching repos
         env:

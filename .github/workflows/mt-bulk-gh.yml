@@ -71,7 +71,7 @@ jobs:
             RAW_REPOS=$(gh repo list "$ORG" --no-archived --limit 1000 --json name -q '.[].name')
           fi
 
-          REPOS=$(echo "$RAW_REPOS" | grep -E "$INCLUDE_REGEX" || true)
+          REPOS=$(echo "$RAW_REPOS" | grep -E -- "$INCLUDE_REGEX" || true)
 
           if [ -n "$EXCLUDE_REGEX" ]; then
             REPOS=$(echo "$REPOS" | grep -vE -- "$EXCLUDE_REGEX" || true)

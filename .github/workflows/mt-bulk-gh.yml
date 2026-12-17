@@ -81,6 +81,7 @@ jobs:
           COUNT=$(echo "$REPOS" | grep -c . || true)
           echo "Matched $COUNT repositories (source: $REPO_SOURCE)."
 
+          FAILED=false
           for repo in $REPOS; do
             FULL_REPO="$ORG/$repo"
             CMD="${CMD_TEMPLATE//\{full_repo\}/$FULL_REPO}"
@@ -90,7 +91,14 @@ jobs:
               echo "[DRY RUN] $CMD"
             else
               echo "Running: $CMD"
-              eval "$CMD" || echo "⚠️ Failed on $FULL_REPO"
+              if ! eval "$CMD"; then
+                echo "⚠️ Failed on $FULL_REPO"
+                FAILED=true
+              fi
               sleep 1
             fi
           done
+
+          if [ "$FAILED" = "true" ]; then
+            exit 1
+          fi

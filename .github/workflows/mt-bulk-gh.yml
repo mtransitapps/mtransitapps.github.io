@@ -45,7 +45,7 @@ on:
 
 jobs:
   run-gh-command:
-    if: github.actor == 'mmathieum'
+    if: github.actor == 'mmathieum' && github.triggering_actor == 'mmathieum'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout mtransitapps.github.io

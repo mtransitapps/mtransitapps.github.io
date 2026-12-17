@@ -52,7 +52,7 @@ jobs:
 
       - name: Run gh command across matching repos
         env:
-          GH_TOKEN: ${{ secrets.ORG_WORKFLOW_TOKEN }}
+          GH_TOKEN: ${{ secrets.MT_PAT }}
           ORG: mtransitapps
           CMD_TEMPLATE: ${{ inputs.command }}
           REPO_SOURCE: ${{ inputs.repo_source }}

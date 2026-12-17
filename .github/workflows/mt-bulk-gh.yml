@@ -1,0 +1,94 @@
+name: MT Bulk GH Command
+
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: 'gh command to run (use {repo} or {full_repo})'
+        required: true
+        default: 'gh workflow run mt-sync-code-data.yml -R {full_repo} -f skip-download-data=true -f skip-app-release=true'
+        type: string
+      repo_source:
+        description: 'Where to fetch the repository list'
+        required: true
+        default: 'modules.json'
+        type: choice
+        options:
+          - modules.json
+          - gh-repo-list
+      include_regex:
+        description: 'Regex filter for repo names (leave .* for all)'
+        required: true
+        default: '.*'
+        type: string
+      exclude_regex:
+        description: 'Regex of repo names to exclude (leave empty for none)'
+        required: false
+        default: ''
+        type: string
+      store_filter:
+        description: 'Filter by store field (only used when repo_source is modules.json)'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - production
+          - beta-private
+      dry_run:
+        description: 'Dry run (print commands without executing)'
+        required: true
+        default: true
+        type: boolean
+
+jobs:
+  run-gh-command:
+    if: github.actor == 'mmathieum'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mtransitapps.github.io
+        if: inputs.repo_source == 'modules.json'
+        uses: actions/checkout@v4
+
+      - name: Run gh command across matching repos
+        env:
+          GH_TOKEN: ${{ secrets.ORG_WORKFLOW_TOKEN }}
+          ORG: mtransitapps
+          CMD_TEMPLATE: ${{ inputs.command }}
+          REPO_SOURCE: ${{ inputs.repo_source }}
+          INCLUDE_REGEX: ${{ inputs.include_regex }}
+          EXCLUDE_REGEX: ${{ inputs.exclude_regex }}
+          STORE_FILTER: ${{ inputs.store_filter }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$REPO_SOURCE" = "modules.json" ]; then
+            RAW_REPOS=$(jq -r --arg store "$STORE_FILTER" \
+              '.[] | select($store == "all" or .store == $store) | .repo' \
+              data/modules.json)
+          else
+            RAW_REPOS=$(gh repo list "$ORG" --no-archived --limit 1000 --json name -q '.[].name')
+          fi
+
+          REPOS=$(echo "$RAW_REPOS" | grep -E "$INCLUDE_REGEX" || true)
+
+          if [ -n "$EXCLUDE_REGEX" ]; then
+            REPOS=$(echo "$REPOS" | grep -vE -- "$EXCLUDE_REGEX" || true)
+          fi
+
+          REPOS=$(echo "$REPOS" | sort -u)
+          COUNT=$(echo "$REPOS" | grep -c . || true)
+          echo "Matched $COUNT repositories (source: $REPO_SOURCE)."
+
+          for repo in $REPOS; do
+            FULL_REPO="$ORG/$repo"
+            CMD="${CMD_TEMPLATE//\{full_repo\}/$FULL_REPO}"
+            CMD="${CMD//\{repo\}/$repo}"
+
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "[DRY RUN] $CMD"
+            else
+              echo "Running: $CMD"
+              eval "$CMD" || echo "⚠️ Failed on $FULL_REPO"
+              sleep 1
+            fi
+          done

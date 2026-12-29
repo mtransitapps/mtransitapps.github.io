@@ -2164,7 +2164,7 @@
   {
     "repo": "fr-toulouse-tisseo-gondola-android",
     "pkg": "org.mtransit.android.fr_toulouse_tisseo_gondola",
-    "store": "internal",
+    "store": "beta-private",
     "name": "Tisséo Gondola",
     "name_fr": "Tisséo - Téléo (Téléphérique)",
     "location": "Toulouse, Haute-Garonne, France",

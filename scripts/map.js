@@ -222,18 +222,18 @@
 		return new Promise(function (resolve, reject) {
 			var stylesheet = document.getElementById('material-icons-stylesheet');
 			if (!stylesheet || !document.fonts) {
-				reject(new Error('Material Icons stylesheet or Font Loading API is unavailable'));
+				reject(new Error('Material Symbols stylesheet or Font Loading API is unavailable'));
 				return;
 			}
 			if (stylesheet.dataset.loadFailed === 'true') {
-				reject(new Error('Material Icons stylesheet failed to load'));
+				reject(new Error('Material Symbols stylesheet failed to load'));
 				return;
 			}
 			function loadFont() {
-				document.fonts.load('400 17px "Material Icons"')
+				document.fonts.load('400 17px "Material Symbols Outlined"')
 					.then(function (fonts) {
 						if (!fonts.length) {
-							throw new Error('Material Icons font is unavailable');
+							throw new Error('Material Symbols font is unavailable');
 						}
 						return true;
 					})
@@ -247,7 +247,7 @@
 					loadFont();
 				}, { once: true });
 				stylesheet.addEventListener('error', function () {
-					reject(new Error('Material Icons stylesheet failed to load'));
+					reject(new Error('Material Symbols stylesheet failed to load'));
 				}, { once: true });
 			}
 		});
@@ -257,7 +257,7 @@
 		var infoWindow = new google.maps.InfoWindow();
 		var showBetaModules = new URLSearchParams(window.location.search).get('beta') === 'true';
 		var iconFontReady = loadMarkerIconFont().catch(function (error) {
-			console.warn('Could not load Material Icons; keeping plain map markers', error);
+			console.warn('Could not load Material Symbols; keeping plain map markers', error);
 			return false;
 		});
 
@@ -327,7 +327,7 @@
 					markerOptions.label = {
 						text: iconName,
 						color: '#FFFFFF',
-						fontFamily: 'Material Icons',
+						fontFamily: 'Material Symbols Outlined',
 						fontSize: '17px',
 						fontWeight: '400'
 					};
@@ -366,6 +366,8 @@
 				return 'directions_bus';
 			case '4': // FERRY
 				return 'directions_boat_filled';
+			case '6': // GONDOLA
+				return 'gondola_lift';
 			case '100': // BIKE
 				return 'directions_bike';
 			default:

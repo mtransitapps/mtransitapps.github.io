@@ -1,5 +1,6 @@
 	var DEFAULT_LAT = 45.5230433; // Montreal office
 	var DEFAULT_LNG = -73.5814131; // Montreal office
+	var DEFAULT_ZOOM = 10;
 	// Match the script's local preview path or commit-pinned CDN URL.
 	var currentScript = document.currentScript;
 	var MODULES_URL = new URL('../data/modules.json', currentScript ? currentScript.src : window.location.href).href;
@@ -18,10 +19,12 @@
 		if (currentMap) {
 			return;
 		}
+		var initialLocation = locationFromUrl();
+		var initialZoom = zoomFromUrl();
 		var mapOptions = {
 			backgroundColor: '#230913', // map landscape color
-			zoom: 10,
-			center: new google.maps.LatLng(DEFAULT_LAT, DEFAULT_LNG),
+			zoom: initialZoom === null ? DEFAULT_ZOOM : initialZoom,
+			center: initialLocation || new google.maps.LatLng(DEFAULT_LAT, DEFAULT_LNG),
 			mapTypeId: 'roadmap',
 			disableDefaultUI: true,
 			// colorScheme: ColorScheme.DARK,
@@ -37,7 +40,46 @@
 		currentMap = map;
 		setupMyLocationButton();
 		loadMarkers(map);
-		centerMapOnDeviceLocation(map);
+		if (!initialLocation) {
+			centerMapOnDeviceLocation(map);
+		}
+	}
+
+	function locationFromUrl() {
+		var value = new URLSearchParams(window.location.search).get('location');
+		if (value === null) {
+			return null;
+		}
+		var parts = value.split(',');
+		var coordinatePattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+		if (parts.length === 2) {
+			var latText = parts[0].trim();
+			var lngText = parts[1].trim();
+			var lat = Number(latText);
+			var lng = Number(lngText);
+			if (coordinatePattern.test(latText) && coordinatePattern.test(lngText)
+				&& Number.isFinite(lat) && Number.isFinite(lng)
+				&& lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+				return new google.maps.LatLng(lat, lng);
+			}
+		}
+		console.warn('Invalid location URL parameter:', value);
+		return null;
+	}
+
+	function zoomFromUrl() {
+		var value = new URLSearchParams(window.location.search).get('zoom');
+		if (value === null) {
+			return null;
+		}
+		var zoomText = value.trim();
+		var zoom = Number(zoomText);
+		if (/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(zoomText)
+			&& Number.isFinite(zoom) && zoom >= 0 && zoom <= 21) {
+			return zoom;
+		}
+		console.warn('Invalid zoom URL parameter:', value);
+		return null;
 	}
 
 	function setupMyLocationButton() {
@@ -231,6 +273,26 @@
 		.then(function (results) {
 			var modules = results[0];
 			var loaded = results[1];
+			var markers = [];
+			var lastScaleFactor = null;
+			var lastCompact = null;
+
+			function updateMarkerAppearance() {
+				var zoom = map.getZoom();
+				var compact = zoom <= 5;
+				var scaleFactor = zoom <= 3 ? 0.25 : compact ? 0.5 : 1;
+				if (scaleFactor === lastScaleFactor && compact === lastCompact) {
+					return;
+				}
+				lastScaleFactor = scaleFactor;
+				lastCompact = compact;
+				markers.forEach(function (entry) {
+					entry.marker.setIcon(Object.assign({}, entry.icon, {
+						scale: entry.icon.scale * scaleFactor
+					}));
+					entry.marker.setLabel(compact ? null : entry.label);
+				});
+			}
 
 			modules.forEach(function (module) {
 				if (!showBetaModules && module.store !== 'production') {
@@ -272,12 +334,19 @@
 				}
 
 				var marker = new google.maps.Marker(markerOptions);
+				markers.push({
+					marker: marker,
+					icon: markerOptions.icon,
+					label: markerOptions.label || null
+				});
 
 				marker.addListener('click', function () {
 					infoWindow.setContent(buildInfoWindowContent(module));
 					infoWindow.open(map, marker);
 				});
 			});
+			updateMarkerAppearance();
+			map.addListener('zoom_changed', updateMarkerAppearance);
 		})
 		.catch(function (error) {
 			console.error('Could not render map markers from modules.json', error);

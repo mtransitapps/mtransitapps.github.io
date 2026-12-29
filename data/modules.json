@@ -1862,6 +1862,66 @@
     "lng": "1.616667"
   },
   {
+    "repo": "fr-aude-lio-bus-android",
+    "pkg": "org.mtransit.android.fr_aude_lio_bus",
+    "store": "beta-private",
+    "name": "liO Aude (11)",
+    "name_fr": "liO Aude (11)",
+    "location": "Carcassonne, Castelnaudary, Chalabre, Mirepoix, Montréal, Lézignan, Limoux, Narbonne, Quillan, Revel, Aude, France",
+    "type_id": "3",
+    "color": "CB1C27",
+    "lat": "43.159747",
+    "lng": "2.971040"
+  },
+  {
+    "repo": "fr-aveyron-lio-bus-android",
+    "pkg": "org.mtransit.android.fr_aveyron_lio_bus",
+    "store": "beta-private",
+    "name": "liO Aveyron (12)",
+    "name_fr": "liO Aveyron (12)",
+    "location": "Rodez, Millau, Villefranche-de-Rouergue, Figeac, Aveyron, France",
+    "type_id": "3",
+    "color": "CB1C27",
+    "lat": "44.342788",
+    "lng": "2.786258"
+  },
+  {
+    "repo": "fr-carcassonne-rtca-bus-android",
+    "pkg": "org.mtransit.android.fr_carcassonne_rtca_bus",
+    "store": "beta-private",
+    "name": "RTCA (Régie des Transports de Carcassonne Agglo)",
+    "name_fr": "RTCA (Régie des Transports de Carcassonne Agglo)",
+    "location": "Carcassonne, Berriac, Cazilhac, Palaja, Pennautier, Villegailhenc, Villemoustaussou, Aude, France",
+    "type_id": "3",
+    "color": "029FCA",
+    "lat": "43.211768",
+    "lng": "2.355693"
+  },
+  {
+    "repo": "fr-gard-lio-bus-android",
+    "pkg": "org.mtransit.android.fr_gard_lio_bus",
+    "store": "beta-private",
+    "name": "liO Gard (30)",
+    "name_fr": "liO Gard (30)",
+    "location": "Nîmes, Alès, Bagnols-sur-Cèze, Beaucaire, St-Gilles, Villeneuve-lès-Avignon, Vauvert, Pont-St-Esprit, Gard, France",
+    "type_id": "3",
+    "color": "CB1C27",
+    "lat": "43.972933",
+    "lng": "4.213645"
+  },
+  {
+    "repo": "fr-gers-lio-bus-android",
+    "pkg": "org.mtransit.android.fr_gers_lio_bus",
+    "store": "beta-private",
+    "name": "liO Gers (32)",
+    "name_fr": "liO Gers (32)",
+    "location": "Auch, L'Isle-Jourdain, Condom, Fleurance, Eauze, Lectoure, Vic-Fezensac, Mirande, Gimont, Gers, France",
+    "type_id": "3",
+    "color": "CB1C27",
+    "lat": "43.717553",
+    "lng": "0.444254"
+  },
+  {
     "repo": "fr-haute-garonne-lio-bus-android",
     "pkg": "org.mtransit.android.fr_haute_garonne_lio_bus",
     "store": "beta-private",
@@ -1870,8 +1930,8 @@
     "location": "Toulouse, Ramonville, Nailloux, Fontenilles, Villefranche-de-Lauragais, St-Gaudens, Mazères, Auterive, Miremont, Saverdun, Lagardelle, Castelnaudary, Fronton, St-Sulpice, Aurignac, Haute-Garonne, France",
     "type_id": "3",
     "color": "CB1C27",
-    "lat": "43.604652",
-    "lng": "1.444209"
+    "lat": "43.397420",
+    "lng": "1.262550"
   },
   {
     "repo": "fr-hautes-pyrenees-lio-bus-android",
@@ -1884,6 +1944,114 @@
     "color": "CB1C27",
     "lat": "43.233333",
     "lng": "0.083333"
+  },
+  {
+    "repo": "fr-herault-transport-lio-bus-android",
+    "pkg": "org.mtransit.android.fr_herault_transport_lio_bus",
+    "store": "beta-private",
+    "name": "liO Hérault (34) - Hérault Transport",
+    "name_fr": "liO Hérault (34) - Hérault Transport",
+    "location": "Béziers, Montpellier, Lodève, Sète, Agde, Lunel, Castelnau-le-Lez, Frontignan, Lattes, Hérault, France",
+    "type_id": "3",
+    "color": "CB1C27",
+    "lat": "43.552105",
+    "lng": "3.622140"
+  },
+  {
+    "repo": "fr-lot-lio-bus-android",
+    "pkg": "org.mtransit.android.fr_lot_lio_bus",
+    "store": "beta-private",
+    "name": "liO Lot (46)",
+    "name_fr": "liO Lot (46)",
+    "location": "Cahors, Figeac, Gourdon, Souillac, Lot, France",
+    "type_id": "3",
+    "color": "CB1C27",
+    "lat": "44.537024",
+    "lng": "1.679548"
+  },
+  {
+    "repo": "fr-lozere-lio-bus-android",
+    "pkg": "org.mtransit.android.fr_lozere_lio_bus",
+    "store": "beta-private",
+    "name": "liO Lozère (48)",
+    "name_fr": "liO Lozère (48)",
+    "location": "Mende, Florac, Marvejols, Langogne, Lozère, France",
+    "type_id": "3",
+    "color": "CB1C27",
+    "lat": "44.644310",
+    "lng": "3.540540"
+  },
+  {
+    "repo": "fr-montauban-tgm-bus-android",
+    "pkg": "org.mtransit.android.fr_montauban_tgm_bus",
+    "store": "beta-private",
+    "name": "TGM (Transports du Grand Montauban)",
+    "name_fr": "TGM (Transports du Grand Montauban)",
+    "location": "Montauban, Albefeuille-Lagarde, Bressols, Corbarieu, Escatalens, Lacourt-St-Pierre, Lamothe-Capdeville, Léojac, Montbeton, Reyniès, St-Nauphary, Villemade, Tarn-et-Garonne, France",
+    "type_id": "3",
+    "color": "E60F54",
+    "lat": "44.017753",
+    "lng": "1.357320"
+  },
+  {
+    "repo": "fr-montpellier-tam-bus-android",
+    "pkg": "org.mtransit.android.fr_montpellier_tam_bus",
+    "store": "beta-private",
+    "name": "TaM Buses (Transports de l'agglomération de Montpellier)",
+    "name_fr": "TaM - Bus (Transports de l'agglomération de Montpellier)",
+    "location": "Montpellier, Castelnau-le-Lez, Clapiers, Jacou, Juvignac, Lattes, Montferrier-sur-Lez, Pérols, St-Jean-de-Védas, Hérault, France",
+    "type_id": "3",
+    "color": "6D4092",
+    "lat": "43.581325",
+    "lng": "3.870481"
+  },
+  {
+    "repo": "fr-montpellier-tam-light-rail-android",
+    "pkg": "org.mtransit.android.fr_montpellier_tam_light_rail",
+    "store": "beta-private",
+    "name": "TaM Streetcars (Transports de l'agglomération de Montpellier)",
+    "name_fr": "TaM - Tram (Transports de l'agglomération de Montpellier)",
+    "location": "Montpellier, Castelnau-le-Lez, Clapiers, Jacou, Juvignac, Lattes, Montferrier-sur-Lez, Pérols, St-Jean-de-Védas, Hérault, France",
+    "type_id": "0",
+    "color": "6D4092",
+    "lat": "43.616028",
+    "lng": "3.884760"
+  },
+  {
+    "repo": "fr-narbonne-citibus-bus-android",
+    "pkg": "org.mtransit.android.fr_narbonne_citibus_bus",
+    "store": "beta-private",
+    "name": "Citibus (Grand Narbonne)",
+    "name_fr": "Citibus (Grand Narbonne)",
+    "location": "Narbonne, Leucate, Sigean, Gruissan, Fleury d'Aude, Salles-d'Aude, Coursan, Port-La Nouvelle, Portel-des-Corbières, Bages, Moussan, Ouveillan, Aude, France",
+    "type_id": "3",
+    "color": "BC2183",
+    "lat": "43.187918",
+    "lng": "3.003164"
+  },
+  {
+    "repo": "fr-nimes-nemo-velo-bike-android",
+    "pkg": "org.mtransit.android.fr_nimes_nemo_velo_bike",
+    "store": "beta-private",
+    "name": "NemoVélo",
+    "name_fr": "NemoVélo",
+    "location": "Nîmes, Gard, France",
+    "type_id": "100",
+    "color": "2271B3",
+    "lat": "43.837844",
+    "lng": "4.350137"
+  },
+  {
+    "repo": "fr-nimes-tango-bus-android",
+    "pkg": "org.mtransit.android.fr_nimes_tango_bus",
+    "store": "beta-private",
+    "name": "Tango",
+    "name_fr": "Tango",
+    "location": "Bernis, Bezouce, Bouillargues, Cabrières, Caissargues, Caveirac, Clarensac, Dions, Domessargues, Fons-outre-Gardon, Gajan, Garons, Générac, La Calmette, Langlade, La Rouvière, Lédenon, Manduel, Marguerittes, Mauressargues, Milhaud, Montagnac, Montignargues, Moulézan, Nîmes, Poulx, Redessan, Rodilhan, St-Bauzély, St-Chaptes, St-Côme-et-Maruéjols, St-Dionisy, Ste-Anastasie, St-Geniès-de-Malgoirès, St-Gervasy, St-Gilles, St-Mamert-du-Gard, Sauzet, Sernhac, Gard, France",
+    "type_id": "3",
+    "color": "1D274A",
+    "lat": "43.835761",
+    "lng": "4.361282"
   },
   {
     "repo": "fr-perpignan-sankeo-bus-android",
@@ -1910,6 +2078,66 @@
     "lng": "2.49488"
   },
   {
+    "repo": "fr-rodez-agglobus-bus-android",
+    "pkg": "org.mtransit.android.fr_rodez_agglobus_bus",
+    "store": "beta-private",
+    "name": "Agglobus",
+    "name_fr": "Agglobus",
+    "location": "Rodez, Aveyron, France",
+    "type_id": "3",
+    "color": "F3C607",
+    "lat": "44.350245",
+    "lng": "2.573469"
+  },
+  {
+    "repo": "fr-tarbes-lourdes-tlp-mobilites-bike-android",
+    "pkg": "org.mtransit.android.fr_tarbes_lourdes_tlp_mobilites_bike",
+    "store": "beta-private",
+    "name": "TLP Mobilités bikes (Tarbes-Lourdes-Pyrénées Mobilités)",
+    "name_fr": "TLP Mobilités - VLS (Tarbes-Lourdes-Pyrénées Mobilités)",
+    "location": "Tarbes, Lourdes, Hautes-Pyrénées, France",
+    "type_id": "100",
+    "color": "34307C",
+    "lat": "43.177983",
+    "lng": "0.089279"
+  },
+  {
+    "repo": "fr-tarbes-lourdes-tlp-mobilites-bus-android",
+    "pkg": "org.mtransit.android.fr_tarbes_lourdes_tlp_mobilites_bus",
+    "store": "beta-private",
+    "name": "TLP Mobilités buses (Tarbes-Lourdes-Pyrénées Mobilités)",
+    "name_fr": "TLP Mobilités - Bus (Tarbes-Lourdes-Pyrénées Mobilités)",
+    "location": "Tarbes, Lourdes, Aureilhan, Bordères-sur-l'Échez, Séméac, Juillan, Odos, Soues, Ibos, Ossun, Hautes-Pyrénées, France",
+    "type_id": "3",
+    "color": "34307C",
+    "lat": "43.174194",
+    "lng": "0.002502"
+  },
+  {
+    "repo": "fr-tarn-lio-bus-android",
+    "pkg": "org.mtransit.android.fr_tarn_lio_bus",
+    "store": "beta-private",
+    "name": "liO Tarn (81)",
+    "name_fr": "liO Tarn (81)",
+    "location": "Albi, Castres, Gaillac, Graulhet, Lavaur, Mazamet, Carmaux, Tarn, France",
+    "type_id": "3",
+    "color": "CB1C27",
+    "lat": "43.780872",
+    "lng": "2.096069"
+  },
+  {
+    "repo": "fr-tarn-et-garonne-lio-bus-android",
+    "pkg": "org.mtransit.android.fr_tarn_et_garonne_lio_bus",
+    "store": "beta-private",
+    "name": "liO Tarn-et-Garonne (82)",
+    "name_fr": "liO Tarn-et-Garonne (82)",
+    "location": "Montauban, Castelsarrasin, Moissac, Caussade, Montech, Tarn-et-Garonne, France",
+    "type_id": "3",
+    "color": "CB1C27",
+    "lat": "44.075585",
+    "lng": "1.253927"
+  },
+  {
     "repo": "fr-toulouse-tisseo-bus-android",
     "pkg": "org.mtransit.android.fr_toulouse_tisseo_bus",
     "store": "beta-private",
@@ -1917,9 +2145,21 @@
     "name_fr": "Tisséo - Bus",
     "location": "Toulouse, Colomiers, Blagnac, Muret, Ramonville, Balma, Labège, Plaisance-du-Touch, Tournefeuille, Castanet-Tolosan, L'Union, St-Orens-de-Gameville, Fenouillet, Haute-Garonne, France",
     "type_id": "3",
-    "color": "E5056E",
-    "lat": "43.571671",
-    "lng": "1.389383"
+    "color": "E5007D",
+    "lat": "43.572543",
+    "lng": "1.408657"
+  },
+  {
+    "repo": "fr-toulouse-tisseo-light-rail-android",
+    "pkg": "org.mtransit.android.fr_toulouse_tisseo_light_rail",
+    "store": "beta-private",
+    "name": "Tisséo Streetcar",
+    "name_fr": "Tisséo - Tram",
+    "location": "Toulouse, Blagnac, Beauzelle, Haute-Garonne, France",
+    "type_id": "0",
+    "color": "E5007D",
+    "lat": "43.609025",
+    "lng": "1.401837"
   },
   {
     "repo": "fr-toulouse-tisseo-gondola-android",
@@ -1941,9 +2181,21 @@
     "name_fr": "Tisséo - Métros",
     "location": "Toulouse, Ramonville-St-Agne, Balma, Haute-Garonne, France",
     "type_id": "1",
-    "color": "E5056E",
+    "color": "E5007D",
     "lat": "43.605678",
     "lng": "1.448593"
+  },
+  {
+    "repo": "fr-toulouse-velo-bike-android",
+    "pkg": "org.mtransit.android.fr_toulouse_velo_bike",
+    "store": "beta-private",
+    "name": "vélôToulouse",
+    "name_fr": "vélôToulouse",
+    "location": "Toulouse, Aucamville, Balma, Blagnac, Colomiers, Labège, L'Union, Ramonville-St-Agne, St-Orens, Tournefeuille, Haute-Garonne, France",
+    "type_id": "100",
+    "color": "E5007D",
+    "lat": "43.592072",
+    "lng": "1.439830"
   },
   {
     "repo": "us-anchorage-people-mover-bus-android",

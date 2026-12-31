@@ -5,10 +5,17 @@
     <description>Latest news about the MonTransit app</description>
     <link>https://mtransitapps.github.io/news/</link>
     <language>en-us</language>
-    <pubDate>Wed, 16 Dec 2026 10:00:00 EST</pubDate>
-    <lastBuildDate>Wed, 16 Dec 2026 10:00:00 EST</lastBuildDate>
+    <pubDate>Wed, 30 Dec 2026 18:00:00 EST</pubDate>
+    <lastBuildDate>Wed, 30 Dec 2026 18:00:00 EST</lastBuildDate>
     <atom:link href="https://mtransitapps.github.io/news/rss-en.xml" rel="self" type="application/rss+xml" />
     <!-- ITEMS -->
+    <item>
+      <guid isPermaLink="false">2026-12-30_18-00-00_last_month</guid>
+      <pubDate>Wed, 30 Dec 2026 18:00:00 EST</pubDate>
+      <title>🚉🕯️ 100+ civilians were killed in 2026 in attacks related to public transit in Ukraine.</title>
+      <description>They were passengers, drivers and crew. People waiting at stops, riding buses, trams and trains, going to work, to school, to see family, or simply trying to get home.&lt;br /&gt;Public transit is part of everyday life. It should never be a target.&lt;br /&gt;&lt;br /&gt;In response, MTransit Apps Inc has made a final donation to the Ukraine Humanitarian Appeal through the Canada-Ukraine Foundation to support urgent civilian relief. 🇺🇦</description>
+      <link>https://cufoundation.ca/</link>
+    </item>
     <item>
       <guid isPermaLink="false">2026-12-16_10-00-00_last_month</guid>
       <pubDate>Wed, 16 Dec 2026 10:00:00 EST</pubDate>

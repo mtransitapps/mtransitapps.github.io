@@ -1899,7 +1899,7 @@
   },
   {
     "repo": "fr-beziers-beemob-bus-android",
-    "pkg": "org.mtransit.android.TODO",
+    "pkg": "org.mtransit.android.fr_beziers_beemob_bus",
     "store": "beta-private",
     "name": "beeMob (Béziers)",
     "name_fr": "beeMob (Béziers)",

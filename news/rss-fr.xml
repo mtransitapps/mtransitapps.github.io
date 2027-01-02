@@ -5,10 +5,17 @@
     <description>Dernières nouvelles sur l'application MonTransit</description>
     <link>https://mtransitapps.github.io/news/</link>
     <language>fr-fr</language>
-    <pubDate>Wed, 30 Dec 2026 18:00:00 EST</pubDate>
-    <lastBuildDate>Wed, 30 Dec 2026 18:00:00 EST</lastBuildDate>
+    <pubDate>Sat, 2 Jan 2027 18:00:00 EST</pubDate>
+    <lastBuildDate>Sat, 2 Jan 2027 18:00:00 EST</lastBuildDate>
     <atom:link href="https://mtransitapps.github.io/news/rss-fr.xml" rel="self" type="application/rss+xml" />
     <!-- ITEMS -->
+    <item>
+      <guid isPermaLink="false">2027-01-02_18-00-00_last_month</guid>
+      <pubDate>Sat, 2 Jan 2027 18:00:00 EST</pubDate>
+      <title>Le mois dernier dans MonTransit</title>
+      <description>ajout des 🚡téléphériques (télécabines), amélioration de la compatibilité avec les réseaux lents🐌, correction d'un problème mineur de couleur◼️◻️ sur les bâtiments🏛️ en 3D des cartes🗺️, et correction du problème avec les publicitiés d’ouverture de l'application sans bouton de fermeture❌, 474 mises à jour🔁 des horaires …</description>
+      <link>https://mtransitapps.github.io/news/</link>
+    </item>
     <item>
       <guid isPermaLink="false">2026-12-30_18-00-00_last_month</guid>
       <pubDate>Wed, 30 Dec 2026 18:00:00 EST</pubDate>
